@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <title> Lớp 12D - Nhóm 2</title>
+
+    <!-- ICON + FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+    <style>
+        /* 🌸 Tổng quan */
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #ffe5ef, #fff, #ffd6eb);
+            background-attachment: fixed;
+            color: #444;
+            scroll-behavior: smooth;
+        }
+
+        /* 🌸 Thu hẹp trang vào giữa */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* 🌸 Thanh menu điều hướng */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 12px rgba(255, 105, 180, 0.2);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 10px 25px;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+        }
+
+        nav a {
+            font-weight: 600;
+            color: #e91e63;
+            text-decoration: none;
+            padding: 8px 12px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: white;
+            background: #ff6b9d;
+            border-radius: 8px;
+        }
+
+        /* 🌸 Header */
+        header {
+            text-align: center;
+            padding: 50px 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-bottom: 4px solid #ff9ac7;
+            animation: fadeDown 1s ease;
+        }
+
+        header h1 {
+            color: #ff4d88;
+            font-size: 48px;
+            text-shadow: 0px 2px 6px rgba(255, 105, 180, 0.3);
+        }
+
+        header h2 {
+            color: #ff73b8;
+            font-size: 22px;
+            margin-top: 10px;
+        }
+
+        /* 🌸 Card */
+        .card {
+            width: 100%;
+            margin: 30px auto;
+            background: #ffffffdd;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            border-left: 6px solid #ff89c4;
+            animation: fadeIn 1s ease;
+        }
+
+        .card h2 {
+            color: #d63384;
+            border-left: 6px solid #ff6caf;
+            padding-left: 10px;
+        }
+
+        a {
+            color: #e91e63;
+            font-weight: 600;
+        }
+
+        /* 🌸 Góc ảnh */
+        .goc-anh img {
+            width: 85%;
+            border-radius: 14px;
+            box-shadow: 0 3px 10px rgba(255, 105, 180, 0.3);
+            display: block;
+            margin: 12px auto;
+            transition: 0.3s;
+        }
+
+        .goc-anh img:hover {
+            transform: scale(1.03);
+        }
+
+        /* 🌸 Bình luận */
+        input,
+        textarea {
+            width: 95%;
+            padding: 10px;
+            border: 2px solid #ffc3dd;
+            border-radius: 8px;
+            background: #fff9fb;
+        }
+
+        button {
+            background: #ff6fa8;
+            color: white;
+            margin-top: 5px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff4c8d;
+        }
+
+        /* 🌸 Footer */
+        footer {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-top: 4px solid #ff9ac7;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* 🌸 Chia bố cục ảnh đẹp */
+.hang-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.hang-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.photo {
+    background: #fff0f7;
+    padding: 12px;
+    border-radius: 14px;
+    box-shadow: 0 3px 10px rgba(255, 105, 180, 0.25);
+    text-align: center;
+}
+
+.photo img {
+    width: 100%;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.photo img:hover {
+    transform: scale(1.05);
+}
+
+.photo p {
+    margin-top: 8px;
+    font-weight: 500;
+    color: #d63384;
+}
+/* 🌸 Khung video TikTok */
+.video-box {
+    background: linear-gradient(135deg, #fff0f7, #ffffff);
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    text-align: center;
+    margin-top: 20px;
+}
+
+.video-box h3 {
+    color: #d63384;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.video-box blockquote {
+    margin: 0 auto;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* 🌸 Responsive cho điện thoại */
+@media (max-width: 600px) {
+    .video-box {
+        padding: 15px;
+    }
+}
+.nhatky {
+    background: #fff5fa;
+    padding: 20px;
+    border-left: 6px solid #ff6fa8;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+.quote-end {
+    margin: 50px auto;
+    padding: 40px;
+    text-align: center;
+    font-size: 22px;
+    font-style: italic;
+    color: #d63384;
+    background: rgba(255,255,255,0.8);
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(255,105,180,0.3);
+}
+
+
+.mota {
+    text-align: center;
+    font-style: italic;
+    margin: 25px 0 15px;
+    color: #666;
+}
+
+.gallery {
+    display: grid;
+    gap: 18px;
+    margin-bottom: 10px;
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    cursor: pointer;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- 🌸 MENU -->
+        <nav>
+            <ul>
+                <li><a href="#gioithieu"><i class="fas fa-info-circle"></i> Giới thiệu</a></li>
+                <li><a href="#baiviet"><i class="fas fa-pen"></i> Bài viết</a></li>
+                <li><a href="#gocanh"><i class="fas fa-image"></i> Góc ảnh</a></li>
+                <li><a href="#amnhac"><i class="fas fa-music"></i> Âm nhạc và video tâm sự</a></li>
+                <li><a href="#binhluan"><i class="fas fa-comment"></i> Bình luận</a></li>
+            </ul>
+        </nav>
+
+        <!-- 🌸 HEADER -->
+        <header>
+            <h1>Báo tường "những khoảnh khắc thanh xuân của lớp 12D"</h1>
+            <h2>Nhóm 2-12D</h2>
+        </header>
+
+        <main>
+
+            <!-- 🌸 GIỚI THIỆU -->
+            <section class="gioi-thieu card" id="gioithieu">
+                <h2>Giới thiệu</h2>
+                <p>
+                    Chào mừng quý thầy cô và các bạn đến với
+                    <strong>Thanh xuân tuổi học trò [12D]-Nhóm 2</strong> – không gian sáng tạo và lưu giữ kỷ niệm của
+                    chúng em.
+                </p>
+                <p>
+                    Đây là nơi chúng em chia sẻ những bài viết, hình ảnh, video và những cảm xúc chân thật,những kỉ niệm đẹp của tuổi học trò tươi đẹp nhất trong thời tuổi học trò của học sinh khóa 2023-2026 khối D.
+                </p>
+                <ul>
+                    <li>🌸 <strong>Bài giới thiệu</strong></li>
+                    <li>✍️ <strong>Các bài viết</strong> – thơ, truyện, cảm nghĩ</li>
+                    <li>📸 <strong>Góc ảnh</strong> – kỷ niệm đáng nhớ</li>
+                    <li>🎵 <strong>Âm nhạc & Video</strong></li>
+                    <li>💬 <strong>Góc bình luận</strong></li>
+                </ul>
+                <p><em>Chúc mọi người có trải nghiệm thật vui vẻ khi ghé thăm trang báo về những kỉ niệm của lớp!</em></p>
+            </section>
+
+            <!-- 🌸 BÀI VIẾT -->
+            <section id="baiviet" class="bai-viet card">
+                <h2>Một vài lời tâm sự</h2>
+                <ul>
+                    <li>
+                        <a href="#">lời tâm sự của nhóm em với lớp và toàn bộ giáo viên</a>
+                         
+    <p>– Thời gian trôi nhanh đến mức đôi khi tôi không kịp nhận ra: những ngày cuối cùng của tuổi học trò đã thật sự đến. Mỗi buổi sáng bước vào lớp, nhìn những gương mặt thân quen, nghe tiếng bạn bè cười đùa, tiếng thầy cô giảng bài… tất cả bỗng trở nên quý giá hơn bao giờ hết. Dường như chỉ mới hôm qua chúng tôi vẫn còn là những đứa học sinh lớp 10 bỡ ngỡ, vậy mà hôm nay đã đứng trước ngưỡng cửa của những lựa chọn lớn nhất đời mình. Thời gian trôi qua cũng gắn liền với những kỉ niệm như ngày tổ chức sinh nhật cho cô cùng với những kỉ niệm đầy hoài niệm:</p>
+<br>
+   <div class="hang-3">
+        <div class="photo">
+            <img src="sinhnhatco2.jpg" alt="Ảnh 1">
+            <p>kỉ niệm sinh nhật cô thời lớp 10</p>
+        </div>
+        <div class="photo">
+            <img src="sinhnhatco1.jpg" alt="Ảnh 2">
+            <p>kỉ niệm sinh nhật cô thời lớp 11</p>
+        </div>
+        <div class="photo">
+            <img src="sinhnhatco3.jpg" alt="Ảnh 3">
+            <p>kỉ niệm sinh nhật cô thời lớp 12</p>
+        </div>
+    </div>
+                    <p>-Ba năm – nghe có vẻ dài, nhưng khi nhìn lại, đó chỉ là một khoảnh khắc ngắn của tuổi trẻ. Những trang vở đã cũ, những bài kiểm tra đầy nét bút run run, những lần áp lực đến mức muốn bỏ cuộc… tất cả đều trở thành kỷ niệm đẹp. Chúng tôi đã khóc, đã cười, đã trưởng thành cùng nhau dưới mái trường này.Những món quà đầy bất ngờ dành cho nhau thêm tình đoàn kết cho một tập thể đoàn kết:</p>
+                    <!-- 🌸 Hàng 2: 2 ảnh -->
+    <div class="hang-2">
+        <div class="photo">
+            <img src="nu.jpg" alt="Ảnh 4">
+            <p>những món quà cho các nàng ngày 20/10</p>
+        </div>
+        <div class="photo">
+            <img src="nam.jpg" alt="Ảnh 5">
+            <p>kỉ niệm ngày 19/11</p>
+        </div>
+    </div>
+                  <p>-Đi dọc hành lang, mỗi góc nhỏ đều gợi nhớ một câu chuyện. Chiếc bàn cuối lớp – nơi từng viết vội những dòng nhắc bài cho nhau. Gốc cây phượng già – nơi lũ bạn tụm lại mỗi giờ ra chơi. Sân trường – nơi từng chứng kiến biết bao buổi chào cờ, bao lần nắng gắt, bao lần mưa rào bất chợt. Chỉ cần nghĩ đến việc sắp phải rời xa những điều thân thuộc ấy, tim tôi lại thắt lại một chút.</p><br>
+                     <p>-Nhưng có lẽ, điều khiến tôi lưu luyến nhất chính là những con người đã đi cùng mình suốt chặng đường này. Thầy cô – những người lặng lẽ dõi theo từng bước trưởng thành của chúng tôi, đôi khi nghiêm khắc, đôi khi dịu dàng, nhưng luôn đầy yêu thương. Bạn bè – những người đã chứng kiến những phiên bản ngây ngô, yếu đuối và cố gắng nhất của mỗi chúng tôi. Không biết sau này, khi mỗi người đi một hướng, chúng tôi có còn vô tư như bây giờ, có còn gặp lại nhau giữa dòng đời tấp nập?</p><br>
+                    <p>-Tuổi học trò thật đẹp, bởi nó vừa trong trẻo, vừa hồn nhiên, vừa đủ để ta mơ những giấc mơ lớn, nhưng cũng đủ ngắn để khiến ta tiếc nuối khi khi phải rời xa. Những ngày ôn thi cuối cấp, mệt mỏi có, áp lực có, nhưng hơn hết là cảm giác muốn níu giữ từng phút giây còn lại.trong những tháng ngày vẫn còn những đóng góp thêm sắc màu cho tuổi học trò ấy:</p><br>
+                    <!-- 🌸 Hàng 3: 2 ảnh -->
+    <div class="hang-2">
+        <div class="photo">
+            <img src="vannghe1.jpg" alt="Ảnh 6" >
+            <p></p>
+        </div>
+        <div class="photo">
+            <img src="vawnnghecu.jpg" alt="Ảnh 7" >
+            <p></p>
+        </div>
+    </div>
+                   <p>Chúng tôi đang lớn lên. Chúng tôi phải bước tiếp. Nhưng chắc chắn một điều:</p>
+                    <p>Mái trường này, lớp học này, những con người này – sẽ mãi là một phần thanh xuân đẹp nhất trong đời.</p>
+                    <p>Để rồi sau này, khi nhìn lại, chúng tôi sẽ mỉm cười và nói:</p>
+                    <p>“Tuổi 18 của mình đã từng rực rỡ như thế.”</p>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- 🌸 GÓC ẢNH -->
+            <section id="gocanh" class="goc-anh card">
+    <h2>Những góc nhìn khác</h2>
+
+    <!-- 🌸 Hàng 1: 3 ảnh -->
+    <p class="mota">Những tiết mục khác</p>
+    <div class="hang-3">
+        <div class="photo">
+            <img src="vannghecu.jpg" alt="Ảnh 1">
+        </div>
+        <div class="photo">
+            <img src="vannghe11.jpg" alt="Ảnh 2">
+        </div>
+        <div class="photo">
+            <img src="vannghesieucu.jpg" alt="Ảnh 3">
+        </div>
+    </div>
+    <!-- 🌸 Hàng 2: 2 ảnh -->
+     <p class="mota">Những khoảnh khắc ngoài trường</p>
+    <div class="hang-2">
+        <div class="photo">
+            <img src="dichs.jpg" alt="Ảnh 4">
+        </div>
+        <div class="photo">
+            <img src="hocde.jpg" alt="Ảnh 5">
+        </div>
+    </div>
+</section>
+
+
+            <!-- 🌸 ÂM NHẠC -->
+            <section id="amnhac" class="goc-am-nhac card">
+            <h2>Góc những kỷ niệm âm nhạc & video</h2>
+            <p><a href="https://zingmp3.vn/album/Nhu-Ngay-Hom-Qua-Single-Son-Tung-M-TP/6BD0WAB0.html">Bài hát 1</a></p>
+             <div class="video-box">
+        <h3>🎥 Khoảnh khắc đẹp của lớp 12D</h3>
+
+        <blockquote class="tiktok-embed"
+    cite="https://www.tiktok.com/@k22dtmiii/video/7577073311071358228"
+    data-video-id="7577073311071358228"
+    style="max-width: 300px; min-width: 300px;">
+    <section>
+        <a target="_blank" title="@k22dtmiii"
+            href="https://www.tiktok.com/@k22dtmiii">@k22dtmiii</a>
+        <p>Những khoảnh khắc thanh xuân đáng nhớ</p>
+    </section>
+</blockquote>
+
+<script async src="https://www.tiktok.com/embed.js"></script>
+
+    </div>
+        </section>
+
+            <!-- 🌸 BÌNH LUẬN -->
+            <section id="binhluan" class="goc-binh-luan card">
+                <h2>Góc bình luận</h2>
+
+                <form id="commentForm">
+                    <label><strong>Họ tên:</strong></label><br>
+                    <input type="text" id="name" required><br><br>
+
+                    <label><strong>Nội dung bình luận:</strong></label><br>
+                    <textarea id="comment" required></textarea><br><br>
+
+                    <button type="submit">Gửi bình luận</button>
+                </form>
+
+                <hr>
+
+                <h3>Bình luận của mọi người:</h3>
+                <div id="commentList">
+                    <p><em>Hãy là người đầu tiên bình luận!</em></p>
+                </div>
+            </section>
+
+            <!-- 🌸 JS Bình luận -->
+            <script>
+                const form = document.getElementById("commentForm");
+                const list = document.getElementById("commentList");
+
+                form.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById("name").value.trim();
+                    const cmt = document.getElementById("comment").value.trim();
+
+                    if (!name || !cmt) return;
+
+                    if (list.children[0]?.tagName === "P") list.innerHTML = "";
+
+                    const div = document.createElement("div");
+                    div.style.background = "#fff0f7";
+                    div.style.padding = "12px";
+                    div.style.margin = "10px 0";
+                    div.style.borderRadius = "10px";
+                   div.innerHTML = `<strong>${name}</strong><br><p>${cmt}</p>`;
+
+                    list.appendChild(div);
+
+                    form.reset();
+                });
+            </script>
+<script>
+const cards = document.querySelectorAll(".card");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+        }
+    });
+}, { threshold: 0.1 });
+
+cards.forEach(card => {
+    card.style.opacity = "0";
+    card.style.transform = "translateY(30px)";
+    observer.observe(card);
+});
+</script>
+
+        </main>
+<section class="quote-end">
+    <p>
+        “Dù sau này mỗi người một con đường,<br>
+        thanh xuân 12D vẫn mãi ở trong tim.”
+    </p>
+</section>
+
+        <footer>
+            <p><strong>Thông tin nhóm thực hiện:</strong></p>
+            <p>Nhóm 2-12D[Tuấn-Đô-Huy-Hải Anh-Huyền-Phương Linh]</p>
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
